@@ -1,0 +1,1367 @@
+@import "tailwindcss";
+
+/* SARANAM design tokens. The final palette and typography come from the brand
+   guideline (spec §9.2); change them here and the whole site follows. */
+:root {
+  --ivory: #fbf7ef;
+  --sand: #f3ead8;
+  --ink: #241710;
+  --ink-soft: #5c4a3d;
+  --maroon: #7a1f1f;
+  --maroon-deep: #4e1212;
+  --saffron: #c2561a;
+  --gold: #b8862b;
+  --gold-soft: #ecd8ab;
+  --line: #e4d6bd;
+  --leaf: #2f6b3a;
+  --night: #1a0f0b;
+  --reading-scale: 1;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-saffron: var(--saffron);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-night: var(--night);
+  --font-sans: var(--font-text), var(--font-telugu), var(--font-devanagari), var(--font-tamil), var(--font-kannada), var(--font-malayalam), system-ui, sans-serif;
+  --font-serif: var(--font-heading), var(--font-telugu), var(--font-devanagari), var(--font-tamil), var(--font-kannada), var(--font-malayalam), Georgia, serif;
+}
+
+:root {
+  --font-text: var(--font-body);
+  --font-heading: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Red-oxide (geru) plaster: the traditional ground for a white kolam */
+.geru {
+  background-color: #b0502a;
+  background-image:
+    radial-gradient(ellipse at 30% 25%, rgba(255, 200, 150, 0.22), transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgba(90, 30, 10, 0.35), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .08 0 0 0 0 .02 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Logo lamp: the flame sways and stretches from its base, the inner core
+   flickers on a different rhythm, and the glow breathes behind it. */
+@keyframes flame-sway {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  18% { transform: scale(0.95, 1.07) skewX(-3deg); }
+  37% { transform: scale(1.03, 0.96) skewX(2deg); }
+  55% { transform: scale(0.97, 1.05) skewX(-1.5deg); }
+  76% { transform: scale(1.02, 0.97) skewX(2.5deg); }
+}
+@keyframes flame-core {
+  0%, 100% { transform: scale(1, 1); opacity: 1; }
+  30% { transform: scale(0.9, 1.12); opacity: 0.85; }
+  60% { transform: scale(1.06, 0.92); opacity: 1; }
+  80% { transform: scale(0.95, 1.06); opacity: 0.9; }
+}
+@keyframes flame-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  40% { opacity: 0.95; transform: scale(1.12); }
+  70% { opacity: 0.7; transform: scale(0.96); }
+}
+.logo-flame,
+.logo-flame-core,
+.logo-glow {
+  transform-box: fill-box;
+}
+.logo-flame {
+  transform-origin: 50% 100%;
+  animation: flame-sway 1.9s ease-in-out infinite;
+}
+.logo-flame-core {
+  transform-origin: 50% 100%;
+  animation: flame-core 1.3s ease-in-out infinite;
+}
+.logo-glow {
+  transform-origin: 50% 50%;
+  animation: flame-glow 2.3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-flame,
+  .logo-flame-core,
+  .logo-glow {
+    animation: none;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] text-saffron uppercase;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-maroon text-ivory hover:bg-maroon-deep;
+}
+@utility btn-gold {
+  @apply btn bg-gold-soft text-maroon-deep hover:bg-gold hover:text-ivory;
+}
+@utility btn-outline {
+  @apply btn border border-maroon/30 text-maroon hover:border-maroon hover:bg-maroon/5;
+}
+@utility btn-ghost-light {
+  @apply btn border border-ivory/40 text-ivory hover:bg-ivory/10;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-white/70 shadow-[0_1px_0_rgba(36,23,16,0.04)] transition hover:border-gold/60 hover:shadow-[0_10px_30px_-12px_rgba(122,31,31,0.25)];
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-line bg-white/60 px-3 py-1 text-xs font-medium text-ink-soft;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/60 focus:border-saffron focus:ring-2 focus:ring-saffron/30 focus:outline-none;
+}
+
+.prose-devotional {
+  font-size: calc(1.0625rem * var(--reading-scale));
+  line-height: 1.85;
+  color: var(--ink);
+}
+.prose-devotional p + p {
+  margin-top: 1rem;
+}
+.verse {
+  font-family: var(--font-serif);
+  font-size: calc(1.375rem * var(--reading-scale));
+  line-height: 1.9;
+  white-space: pre-line;
+  color: var(--maroon-deep);
+}
+
+/* Decorative temple-border divider */
+.kolam-divider {
+  height: 14px;
+  background-image:
+    radial-gradient(circle at 7px 7px, var(--gold) 2px, transparent 2.5px),
+    linear-gradient(var(--gold-soft), var(--gold-soft));
+  background-size:
+    28px 14px,
+    100% 1px;
+  background-position:
+    0 0,
+    0 50%;
+  background-repeat: repeat-x, no-repeat;
+  opacity: 0.8;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(38rem 26rem at 78% 42%, rgba(255, 176, 70, 0.42), transparent 62%),
+    radial-gradient(50rem 30rem at 0% 110%, rgba(214, 60, 24, 0.35), transparent 60%),
+    linear-gradient(150deg, #2b0806 0%, #5c0f0a 45%, #861b12 75%, #b8401a 100%);
+}
+
+/* ==========================================================================
+   VINTAGE VIEW (default)
+   Aged parchment, sepia and oxblood ink, letterpress type, double-ruled
+   frames and printer's ornaments. Everything is scoped to
+   [data-theme="vintage"] so the modern view stays untouched.
+   ========================================================================== */
+
+[data-theme="vintage"] {
+  --ivory: #f2e6cb;
+  --sand: #e8d7b2;
+  --ink: #2e1f12;
+  --ink-soft: #5e4630;
+  --maroon: #6b2116;
+  --maroon-deep: #4a160e;
+  --saffron: #9a4a1c;
+  --gold: #8f6a2e;
+  --gold-soft: #e3cc98;
+  --line: #c9ae7c;
+  --leaf: #3f5a2a;
+  --night: #241811;
+  --paper: #f7eedb;
+  --font-text: var(--font-garamond);
+  --font-heading: var(--font-fell);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-size: 106.25%;
+}
+
+/* Parchment: paper grain plus a soft darkened edge, like an old page */
+[data-theme="vintage"] body {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgba(110, 72, 30, 0.18) 100%),
+    var(--grain);
+  background-attachment: fixed, scroll;
+  font-feature-settings: "onum" 1, "liga" 1, "dlig" 1;
+}
+
+[data-theme="vintage"] ::selection {
+  background: #d9b97a;
+}
+
+/* Letterpress headings: slightly inked, no heavy weights */
+[data-theme="vintage"] .font-serif {
+  font-weight: 400 !important;
+  letter-spacing: 0.005em;
+}
+[data-theme="vintage"] h1.font-serif,
+[data-theme="vintage"] h2.font-serif {
+  text-shadow: 0 0.5px 0 rgba(46, 31, 18, 0.25);
+}
+
+/* Small caps for labels, eyebrows and navigation */
+[data-theme="vintage"] .eyebrow,
+[data-theme="vintage"] header nav a,
+[data-theme="vintage"] .chip {
+  font-family: var(--font-fell-sc), var(--font-garamond), serif;
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
+[data-theme="vintage"] .eyebrow {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--saffron);
+}
+[data-theme="vintage"] .eyebrow::before,
+[data-theme="vintage"] .eyebrow::after {
+  content: "❦";
+  display: inline-block;
+  margin: 0 0.45em;
+  font-family: Georgia, serif;
+  font-size: 0.8em;
+  color: var(--gold);
+}
+[data-theme="vintage"] .eyebrow::after {
+  transform: scaleX(-1);
+}
+[data-theme="vintage"] header nav a {
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+[data-theme="vintage"] header .btn-primary {
+  white-space: nowrap;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* White panels become paper */
+[data-theme="vintage"] .bg-white,
+[data-theme="vintage"] .bg-white\/70,
+[data-theme="vintage"] .bg-white\/60,
+[data-theme="vintage"] .bg-white\/50,
+[data-theme="vintage"] .bg-white\/40 {
+  background-color: var(--paper);
+}
+
+/* Square-ish, engraved corners instead of soft modern rounding */
+[data-theme="vintage"] .rounded-2xl,
+[data-theme="vintage"] .rounded-3xl,
+[data-theme="vintage"] .rounded-xl {
+  border-radius: 3px;
+}
+
+/* Cards: paper slips with a double rule */
+[data-theme="vintage"] .card {
+  border-radius: 3px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px rgba(143, 106, 46, 0.35),
+    0 1px 0 rgba(46, 31, 18, 0.06),
+    0 6px 14px -10px rgba(74, 22, 14, 0.35);
+}
+[data-theme="vintage"] .card:hover {
+  border-color: var(--gold);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px rgba(143, 106, 46, 0.6),
+    0 10px 22px -12px rgba(74, 22, 14, 0.45);
+}
+
+/* Buttons: rectangular, small caps, like a printed label */
+[data-theme="vintage"] .btn,
+[data-theme="vintage"] .btn-primary,
+[data-theme="vintage"] .btn-gold,
+[data-theme="vintage"] .btn-outline,
+[data-theme="vintage"] .btn-ghost-light {
+  border-radius: 2px;
+  font-family: var(--font-fell-sc), var(--font-garamond), serif;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+[data-theme="vintage"] .btn-primary {
+  box-shadow: inset 0 0 0 2px var(--maroon), inset 0 0 0 3px rgba(227, 204, 152, 0.55);
+}
+[data-theme="vintage"] .btn-gold {
+  box-shadow: inset 0 0 0 2px var(--gold-soft), inset 0 0 0 3px rgba(74, 22, 14, 0.35);
+}
+
+[data-theme="vintage"] .chip {
+  border-radius: 2px;
+  background: var(--paper);
+  font-size: 0.9rem;
+}
+[data-theme="vintage"] .input {
+  border-radius: 2px;
+  background: var(--paper);
+}
+
+/* Header: parchment band with a double rule beneath */
+[data-theme="vintage"] header.sticky {
+  background-color: rgba(242, 230, 203, 0.94);
+  border-bottom: 3px double var(--line);
+}
+
+/* Dark bands (heroes, page headers, CTA): sepia-toned engraving plate
+   with an inset double frame */
+[data-theme="vintage"] .hero-glow {
+  background:
+    radial-gradient(50rem 26rem at 80% 0%, rgba(201, 150, 70, 0.28), transparent 60%),
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.35) 100%),
+    var(--grain),
+    linear-gradient(170deg, #3a2416 0%, #4a2a18 50%, #2a1a10 100%);
+  position: relative;
+}
+[data-theme="vintage"] .hero-glow::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(227, 204, 152, 0.35);
+  outline: 1px solid rgba(227, 204, 152, 0.18);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+[data-theme="vintage"] .hero-glow svg[role="img"] {
+  filter: sepia(0.55) saturate(0.85) contrast(1.05);
+}
+[data-theme="vintage"] .hero-glow h1 {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Section bands */
+[data-theme="vintage"] .bg-sand\/70 {
+  background-color: rgba(226, 207, 168, 0.55);
+  border-top: 3px double var(--line);
+  border-bottom: 3px double var(--line);
+}
+
+/* Footer: dark leather with a gilt rule */
+[data-theme="vintage"] footer {
+  background-image: var(--grain);
+  background-color: var(--night);
+}
+
+/* Devotional verses read like a hymnal page */
+[data-theme="vintage"] .verse {
+  font-family: var(--font-fell), var(--font-telugu), var(--font-devanagari), serif;
+  font-style: italic;
+}
+[data-theme="vintage"] .prose-devotional {
+  font-size: calc(1.1875rem * var(--reading-scale));
+}
+[data-theme="vintage"] article > div > section:first-child > .prose-devotional > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-fell), serif;
+  font-size: 3.4em;
+  line-height: 0.8;
+  margin: 0.08em 0.1em 0 0;
+  color: var(--maroon);
+}
+
+/* Ornamental divider: a fleuron between rules */
+[data-theme="vintage"] .kolam-divider {
+  height: 22px;
+  background:
+    linear-gradient(var(--line), var(--line)) left center / calc(50% - 22px) 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) right center / calc(50% - 22px) 1px no-repeat;
+  opacity: 1;
+  position: relative;
+}
+[data-theme="vintage"] .kolam-divider::before {
+  content: "❧";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: var(--gold);
+}
+[data-theme="vintage"] footer .kolam-divider {
+  opacity: 0.6;
+}
+
+/* Section titles get a hairline flourish underneath */
+[data-theme="vintage"] h2.font-serif.text-3xl::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 5px;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+/* Event date block: a torn calendar leaf */
+[data-theme="vintage"] .bg-maroon.text-ivory {
+  box-shadow: inset 0 0 0 2px var(--maroon), inset 0 0 0 3px rgba(227, 204, 152, 0.45);
+}
+
+/* Photographs get a gentle aged tone */
+[data-theme="vintage"] .temple-photo {
+  filter: sepia(0.28) saturate(0.88) contrast(1.03);
+}
+
+/* Avatars and gradients toned to sepia */
+[data-theme="vintage"] .bg-gradient-to-br {
+  filter: sepia(0.45);
+}
+
+/* Preview banner as a printer's notice */
+[data-theme="vintage"] body > div.bg-gold-soft {
+  font-family: var(--font-fell-sc), serif;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   MODERN VIEW (default)
+   Saffron, kumkum red and temple gold: glass header, gilt accents, soft
+   gradient borders, warm glows and gentle motion.
+   ========================================================================== */
+
+[data-theme="modern"] {
+  --ivory: #fffaf2;
+  --sand: #fcefdb;
+  --ink: #2b1509;
+  --ink-soft: #6a4a36;
+  --maroon: #8c1c13;
+  --maroon-deep: #5c0f0a;
+  --saffron: #d9581a;
+  --gold: #c58d27;
+  --gold-soft: #f7dfa3;
+  --line: #f0dcbc;
+  --night: #1f0b07;
+}
+
+:is([data-theme="modern"], [data-theme="aarti"]) body {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(60rem 40rem at 100% 0%, rgba(247, 223, 163, 0.35), transparent 60%),
+    radial-gradient(50rem 40rem at 0% 100%, rgba(255, 196, 140, 0.18), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Glass header with a gilt hairline */
+:is([data-theme="modern"], [data-theme="aarti"]) header.sticky {
+  background-color: rgba(255, 250, 242, 0.72);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgba(197, 141, 39, 0.65), transparent) 1;
+}
+
+/* Cards: frosted ivory with a gradient gilt edge that lifts on hover */
+:is([data-theme="modern"], [data-theme="aarti"]) .card {
+  border-radius: 1.5rem;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(255, 253, 248, 0.9), rgba(255, 253, 248, 0.9)) padding-box,
+    linear-gradient(140deg, rgba(232, 163, 58, 0.6), rgba(240, 220, 188, 0.7) 35%, rgba(240, 220, 188, 0.7) 65%, rgba(217, 88, 26, 0.45)) border-box;
+  box-shadow:
+    0 1px 2px rgba(92, 15, 10, 0.05),
+    0 10px 28px -18px rgba(92, 15, 10, 0.35);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+:is([data-theme="modern"], [data-theme="aarti"]) .card:hover {
+  border-color: transparent;
+  transform: translateY(-4px);
+  box-shadow:
+    0 26px 48px -26px rgba(140, 28, 19, 0.5),
+    0 0 0 1px rgba(232, 163, 58, 0.35);
+}
+
+/* Buttons: kumkum and gold gradients with a light sweep */
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-primary,
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-primary {
+  background-image: linear-gradient(135deg, #a3241a 0%, #7a160f 55%, #c4461a 100%);
+  box-shadow:
+    0 10px 22px -12px rgba(140, 28, 19, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-gold {
+  background-image: linear-gradient(135deg, #ffe7ad 0%, #f3c364 50%, #e2a03a 100%);
+  color: var(--maroon-deep);
+  box-shadow:
+    0 10px 24px -12px rgba(226, 160, 58, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-gold:hover {
+  color: var(--maroon-deep);
+}
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-primary::after,
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  translate: -120% 0;
+  transition: translate 0.7s ease;
+}
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-primary:hover::after,
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-gold:hover::after {
+  translate: 120% 0;
+}
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-primary:hover,
+:is([data-theme="modern"], [data-theme="aarti"]) .btn-gold:hover {
+  filter: brightness(1.06);
+}
+
+/* Eyebrows lead in with a saffron thread */
+:is([data-theme="modern"], [data-theme="aarti"]) .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+:is([data-theme="modern"], [data-theme="aarti"]) .eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--saffron));
+}
+
+/* Section titles get a short gilt bar */
+:is([data-theme="modern"], [data-theme="aarti"]) main h2.font-serif.text-3xl::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: 0.8rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold), transparent);
+}
+
+:is([data-theme="modern"], [data-theme="aarti"]) .chip {
+  background: linear-gradient(180deg, #fffdf8, #fdf3e2);
+}
+
+:is([data-theme="modern"], [data-theme="aarti"]) .bg-sand\/70 {
+  background:
+    radial-gradient(60rem 18rem at 50% 0%, rgba(247, 223, 163, 0.4), transparent 70%),
+    rgba(252, 239, 219, 0.7);
+}
+
+:is([data-theme="modern"], [data-theme="aarti"]) footer {
+  background-image:
+    radial-gradient(40rem 20rem at 85% 0%, rgba(217, 88, 26, 0.18), transparent 60%),
+    radial-gradient(30rem 20rem at 0% 100%, rgba(197, 141, 39, 0.12), transparent 60%);
+}
+
+/* --- Gilt text with a slow shimmer ------------------------------------------ */
+.text-gilt {
+  background: linear-gradient(100deg, #f7dfa3 0%, #fff6d8 18%, #e8a33a 36%, #f7dfa3 52%, #fff6d8 70%, #e8a33a 88%, #f7dfa3 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gilt 7s linear infinite;
+}
+@keyframes gilt {
+  to {
+    background-position: -200% center;
+  }
+}
+[data-theme="vintage"] .text-gilt {
+  background: none;
+  color: var(--gold-soft);
+  animation: none;
+}
+
+/* --- Hero: sun rays, halo and falling petals --------------------------------- */
+.sun-rays {
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 214, 140, 0.2) 0deg 5deg, transparent 5deg 15deg);
+  mask-image: radial-gradient(circle, black 8%, transparent 62%);
+  -webkit-mask-image: radial-gradient(circle, black 8%, transparent 62%);
+  animation: spin-slow 120s linear infinite;
+}
+@keyframes spin-slow {
+  to {
+    rotate: 360deg;
+  }
+}
+.halo-ring {
+  border: 1px dashed rgba(247, 223, 163, 0.45);
+  box-shadow: 0 0 60px -10px rgba(255, 190, 90, 0.45);
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+    scale: 1.015;
+  }
+}
+[data-theme="vintage"] .sun-rays {
+  opacity: 0.5;
+}
+
+.petal {
+  position: absolute;
+  top: -6%;
+  border-radius: 60% 0 60% 50%;
+  opacity: 0;
+  animation-name: petal-fall, petal-sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: normal, alternate;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+@keyframes petal-fall {
+  0% {
+    top: -6%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 104%;
+    opacity: 0;
+  }
+}
+@keyframes petal-sway {
+  from {
+    translate: 0 0;
+    rotate: -25deg;
+  }
+  to {
+    translate: var(--drift) 0;
+    rotate: 35deg;
+  }
+}
+[data-theme="vintage"] .petals {
+  opacity: 0.55;
+  filter: sepia(0.5);
+}
+
+/* --- Scroll progress thread (scroll-driven animation) ------------------------ */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--saffron), var(--gold), #ffd27a);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* --- Reveal on scroll (scroll-driven, no JavaScript) ------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-theme="modern"], [data-theme="aarti"]) main section :is(.card, .panchang-card, .festival-card, .offering-card),
+    :is([data-theme="modern"], [data-theme="aarti"]) main section h2.font-serif {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* --- Today: Panchangam and festival countdown -------------------------------- */
+.today-band {
+  background:
+    radial-gradient(60rem 22rem at 50% 0%, rgba(247, 223, 163, 0.5), transparent 70%),
+    var(--sand);
+  border-block: 1px solid var(--line);
+}
+.panchang-card {
+  background: rgba(255, 253, 248, 0.85);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 36px -24px rgba(92, 15, 10, 0.35);
+  backdrop-filter: blur(6px);
+}
+.festival-card {
+  background:
+    radial-gradient(22rem 16rem at 100% 0%, rgba(255, 176, 70, 0.45), transparent 60%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 22px, rgba(247, 223, 163, 0.06) 22px 23px),
+    linear-gradient(150deg, #3b0a07, #7a160f 60%, #b8401a);
+  box-shadow: 0 24px 48px -26px rgba(92, 15, 10, 0.8);
+}
+.countdown-cell {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(247, 223, 163, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+/* --- Light a lamp ------------------------------------------------------------ */
+.offering-card {
+  background:
+    radial-gradient(26rem 18rem at 50% 28%, rgba(255, 150, 50, 0.32), transparent 62%),
+    linear-gradient(165deg, #2b0806 0%, #4a0e09 55%, #2b0806 100%);
+  box-shadow: 0 30px 60px -30px rgba(43, 8, 6, 0.9);
+}
+.diya-light {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.diya-light.is-lit {
+  opacity: 1;
+}
+.diya-flame,
+.diya-halo {
+  transform-box: fill-box;
+}
+.diya-flame {
+  transform-origin: 50% 100%;
+  scale: 0.2;
+  transition: scale 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: flame-sway 1.7s ease-in-out infinite;
+}
+.is-lit .diya-flame {
+  scale: 1;
+}
+.diya-halo {
+  transform-origin: 50% 50%;
+  animation: flame-glow 2.4s ease-in-out infinite;
+}
+.bell-swing {
+  transform-origin: 50% 10%;
+  animation: bell-swing 0.9s ease-out;
+}
+@keyframes bell-swing {
+  20% {
+    rotate: 20deg;
+  }
+  40% {
+    rotate: -15deg;
+  }
+  60% {
+    rotate: 9deg;
+  }
+  80% {
+    rotate: -4deg;
+  }
+}
+
+/* --- Japa player and tab bar ------------------------------------------------- */
+.japa-launcher {
+  background: linear-gradient(135deg, #5c0f0a, #8c1c13 60%, #b8401a);
+  color: var(--ivory);
+  border: 1px solid rgba(247, 223, 163, 0.35);
+}
+.japa-panel {
+  background:
+    radial-gradient(24rem 18rem at 50% 40%, rgba(255, 160, 60, 0.22), transparent 60%),
+    linear-gradient(165deg, #2b0806 0%, #4a0e09 55%, #2b0806 100%);
+  color: var(--ivory);
+  border: 1px solid rgba(247, 223, 163, 0.25);
+  animation: sheet-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.97;
+  }
+}
+.japa-count {
+  animation: count-pop 0.3s ease;
+}
+@keyframes count-pop {
+  40% {
+    scale: 1.18;
+    color: #ffd27a;
+  }
+}
+.tab-bar {
+  background: rgba(255, 250, 242, 0.95);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 28px -18px rgba(92, 15, 10, 0.4);
+}
+
+/* Vintage versions of the new panels */
+[data-theme="vintage"] .panchang-card,
+[data-theme="vintage"] .festival-card,
+[data-theme="vintage"] .offering-card,
+[data-theme="vintage"] .japa-panel {
+  border-radius: 3px;
+}
+[data-theme="vintage"] .panchang-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px rgba(143, 106, 46, 0.35);
+}
+[data-theme="vintage"] .festival-card,
+[data-theme="vintage"] .offering-card,
+[data-theme="vintage"] .japa-panel {
+  background: var(--grain), linear-gradient(170deg, #3a2416 0%, #4a2a18 50%, #2a1a10 100%);
+}
+[data-theme="vintage"] .today-band {
+  background: rgba(226, 207, 168, 0.55);
+  border-block: 3px double var(--line);
+}
+[data-theme="vintage"] .tab-bar {
+  background: rgba(242, 230, 203, 0.95);
+  border-top: 3px double var(--line);
+}
+[data-theme="vintage"] .japa-launcher {
+  background: linear-gradient(170deg, #4a2a18, #2a1a10);
+  border-radius: 3px;
+}
+[data-theme="vintage"] .scroll-progress {
+  background: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals,
+  .sun-rays {
+    display: none;
+  }
+  .text-gilt,
+  .halo-ring,
+  .diya-flame,
+  .diya-halo {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   AARTI NIGHT (dark mode)
+   A dark sanctum lit by lamp glow. Shares every modern-view rule above and
+   swaps the palette and the light surfaces. --ivory stays light because it is
+   also the text colour on the dark hero bands.
+   ========================================================================== */
+
+[data-theme="aarti"] {
+  --ivory: #fbe9d0;
+  --sand: #1f130d;
+  --ink: #f6e6d2;
+  --ink-soft: #c9b29a;
+  --maroon: #ffb35a;
+  --maroon-deep: #ffdcae;
+  --saffron: #ff9a3c;
+  --gold: #ffb35a;
+  --gold-soft: #f7d8a0;
+  --line: #3d2619;
+  --leaf: #7ed69c;
+  --night: #0b0605;
+  --logo-disc: #5c140c;
+  color-scheme: dark;
+}
+[data-theme="aarti"] body {
+  background-color: #120a08;
+  background-image:
+    radial-gradient(50rem 32rem at 100% 0%, rgba(255, 140, 40, 0.1), transparent 60%),
+    radial-gradient(40rem 30rem at 0% 100%, rgba(224, 98, 26, 0.07), transparent 60%);
+}
+[data-theme="aarti"] ::selection {
+  background: #7a3a12;
+  color: #fff;
+}
+[data-theme="aarti"] header.sticky {
+  background-color: rgba(18, 10, 8, 0.74);
+  border-image: linear-gradient(90deg, transparent, rgba(255, 154, 60, 0.5), transparent) 1;
+}
+[data-theme="aarti"] .card {
+  background:
+    linear-gradient(rgba(29, 17, 12, 0.94), rgba(29, 17, 12, 0.94)) padding-box,
+    linear-gradient(140deg, rgba(255, 170, 80, 0.45), rgba(255, 170, 80, 0.12) 40%, rgba(255, 170, 80, 0.12) 60%, rgba(224, 98, 26, 0.4)) border-box;
+  box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.9);
+}
+[data-theme="aarti"] .card:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 170, 80, 0.35),
+    0 24px 56px -26px rgba(255, 120, 30, 0.45);
+}
+[data-theme="aarti"] .btn-primary {
+  background-image: linear-gradient(135deg, #ffb35a 0%, #f08a2c 50%, #e0621a 100%);
+  color: #1a0a06;
+  box-shadow:
+    0 0 24px -6px rgba(255, 140, 40, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+[data-theme="aarti"] .btn-gold,
+[data-theme="aarti"] .btn-gold:hover {
+  color: #2b0806;
+}
+[data-theme="aarti"] .chip {
+  background: rgba(255, 255, 255, 0.05);
+}
+[data-theme="aarti"] .bg-sand\/70 {
+  background:
+    radial-gradient(60rem 18rem at 50% 0%, rgba(255, 140, 40, 0.1), transparent 70%),
+    #170d0a;
+}
+[data-theme="aarti"] .today-band {
+  background:
+    radial-gradient(60rem 22rem at 50% 0%, rgba(255, 140, 40, 0.14), transparent 70%),
+    #170d0a;
+}
+[data-theme="aarti"] .panchang-card {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 16px 40px -26px rgba(0, 0, 0, 0.9);
+}
+[data-theme="aarti"] .tab-bar {
+  background: rgba(18, 10, 8, 0.95);
+  box-shadow: 0 -10px 28px -18px rgba(0, 0, 0, 0.9);
+}
+[data-theme="aarti"] :is(.bg-white, .bg-white\/80, .bg-white\/70, .bg-white\/60, .bg-white\/50) {
+  background-color: #1d120d;
+}
+[data-theme="aarti"] .bg-ivory {
+  background-color: #170d0a;
+}
+[data-theme="aarti"] .bg-ivory\/90 {
+  background-color: rgba(18, 10, 8, 0.85);
+}
+[data-theme="aarti"] .bg-gold-soft {
+  background-color: #3a2014;
+}
+[data-theme="aarti"] :is(.bg-gold-soft\/70, .bg-gold-soft\/60, .bg-gold-soft\/25) {
+  background-color: rgba(255, 179, 90, 0.18);
+}
+[data-theme="aarti"] .bg-maroon {
+  background-color: #8c2a12;
+}
+[data-theme="aarti"] .bg-maroon-deep {
+  background-color: #5c140c;
+}
+[data-theme="aarti"] .bg-gradient-to-br {
+  --tw-gradient-from: #5c0f0a;
+  --tw-gradient-via: #8c1c13;
+  --tw-gradient-to: #e0621a;
+}
+[data-theme="aarti"] .hero-glow {
+  background:
+    radial-gradient(34rem 26rem at 78% 46%, rgba(255, 140, 40, 0.42), transparent 64%),
+    radial-gradient(40rem 24rem at 0% 110%, rgba(224, 98, 26, 0.18), transparent 60%),
+    #120a08;
+  border-bottom: 1px solid var(--line);
+}
+[data-theme="aarti"] .geru {
+  filter: brightness(0.82) saturate(0.95);
+}
+[data-theme="aarti"] .text-gilt {
+  background-image: linear-gradient(100deg, #ffb35a 0%, #ffe2a8 25%, #ff9a3c 50%, #ffe2a8 75%, #ffb35a 100%);
+  filter: drop-shadow(0 0 18px rgba(255, 150, 50, 0.45));
+}
+[data-theme="aarti"] .temple-photo {
+  filter: brightness(0.9);
+}
+[data-theme="aarti"] .japa-launcher {
+  box-shadow: 0 0 30px -8px rgba(255, 140, 40, 0.6);
+}
+
+/* ==========================================================================
+   TRANSITIONS
+   ========================================================================== */
+
+/* Theme switch: the new look grows out of the button as a circle of light
+   (the clip-path animation runs from ThemeMenu.tsx). */
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-switching::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Page changes: the old page drifts up and dissolves, the new one rises in. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-exit) {
+  animation: 180ms ease-in both page-out;
+}
+::view-transition-new(.page-enter) {
+  animation: 460ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 -14px;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    translate: 0 26px;
+  }
+}
+
+/* Temple photo morphs from its card into the temple page */
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+/* Hero copy arrives line by line on load */
+.hero-in > * {
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-in > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+.hero-in > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+.hero-in > :nth-child(4) {
+  animation-delay: 0.36s;
+}
+.hero-in > :nth-child(5) {
+  animation-delay: 0.48s;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    filter: blur(4px);
+  }
+}
+
+/* Theme button: the icon turns in when the look changes */
+.theme-icon {
+  animation: icon-turn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes icon-turn {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.6;
+  }
+}
+.theme-menu {
+  animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: top right;
+}
+.swatch-auto {
+  background: linear-gradient(135deg, #fff3dc 50%, #2a120c 50%);
+  color: #c4461a;
+}
+.swatch-modern {
+  background: linear-gradient(135deg, #ffe7ad, #e2a03a);
+  color: #5c0f0a;
+}
+.swatch-aarti {
+  background: radial-gradient(circle at 50% 60%, #ff9a3c, #2b0e08 70%);
+  color: #fff3d1;
+}
+.swatch-vintage {
+  background: #e8d7b2;
+  color: #6b2116;
+  box-shadow: inset 0 0 0 1px #c9ae7c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ==========================================================================
+   OPENING SCENE (homepage hero)
+   The page opens in darkness with the meditator as a faint silhouette. A
+   shaft of light descends onto them, a halo blooms around the head, the
+   sunrise fills the scene, and then the words rise in. About 3.5 seconds.
+   ========================================================================== */
+
+.enl-night {
+  background: radial-gradient(60rem 40rem at 75% 40%, #0d0705, #050302);
+  animation: enl-night 3.4s ease-in both;
+}
+@keyframes enl-night {
+  0%,
+  28% {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.enl-photo {
+  animation: enl-photo 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.1s both;
+}
+@keyframes enl-photo {
+  from {
+    filter: brightness(0.14) saturate(0.3) contrast(1.2);
+  }
+}
+
+.enl-beam {
+  top: -11rem;
+  left: 50%;
+  width: 72%;
+  height: calc(11rem + 56%);
+  translate: -50% 0;
+  transform-origin: top;
+  /* A soft-edged cone of light from above, fading in and out along its length */
+  background: conic-gradient(
+    at 50% 0%,
+    transparent 158deg,
+    rgba(255, 238, 196, 0.65) 171deg,
+    rgba(255, 238, 196, 0.65) 189deg,
+    transparent 202deg
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 70%, transparent 100%);
+  mix-blend-mode: screen;
+  animation:
+    enl-beam-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both,
+    enl-beam-glow 6s ease-in-out 2.8s infinite;
+}
+@keyframes enl-beam-in {
+  from {
+    opacity: 0;
+    scale: 1 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+    scale: 1 1;
+  }
+}
+@keyframes enl-beam-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+.enl-mote {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff6dc;
+  box-shadow: 0 0 6px 2px rgba(255, 220, 150, 0.8);
+  animation: enl-mote 3.2s linear infinite backwards;
+}
+@keyframes enl-mote {
+  from {
+    opacity: 0;
+    translate: 0 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 26rem;
+  }
+}
+
+.enl-halo {
+  top: 49%;
+  left: 50%;
+  width: 52%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 230, 0.95) 0%, rgba(255, 220, 140, 0.55) 30%, rgba(255, 180, 80, 0) 68%);
+  mix-blend-mode: screen;
+  animation:
+    enl-halo-in 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s both,
+    enl-halo-breathe 5s ease-in-out 3.3s infinite;
+}
+@keyframes enl-halo-in {
+  from {
+    opacity: 0;
+    scale: 0.15;
+  }
+  55% {
+    opacity: 1;
+    scale: 1.15;
+  }
+  to {
+    opacity: 0.7;
+    scale: 1;
+  }
+}
+@keyframes enl-halo-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.5;
+    scale: 1.06;
+  }
+}
+
+/* The rest of the hero waits for the light */
+@keyframes enl-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.enlighten .sun-rays {
+  animation:
+    spin-slow 120s linear infinite,
+    enl-fade-in 1.6s ease-out 2.2s backwards;
+}
+.enlighten .halo-ring {
+  animation:
+    breathe 6s ease-in-out infinite,
+    enl-fade-in 1.2s ease-out 2.4s backwards;
+}
+.enlighten .petals {
+  animation: enl-fade-in 1.5s ease-out 2.8s backwards;
+}
+.enlighten .hero-in > * {
+  animation-delay: 1.7s;
+}
+.enlighten .hero-in > :nth-child(2) {
+  animation-delay: 1.82s;
+}
+.enlighten .hero-in > :nth-child(3) {
+  animation-delay: 1.94s;
+}
+.enlighten .hero-in > :nth-child(4) {
+  animation-delay: 2.06s;
+}
+.enlighten .hero-in > :nth-child(5) {
+  animation-delay: 2.18s;
+}
+
+/* On phones the photo sits below the words, so the words don't wait in the dark */
+@media (max-width: 1023px) {
+  .enl-night {
+    display: none;
+  }
+  .enlighten .hero-in > * {
+    animation-delay: 0s;
+  }
+  .enlighten .hero-in > :nth-child(n + 2) {
+    animation-delay: 0.12s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enl-night,
+  .enl-beam {
+    display: none;
+  }
+  .enl-photo,
+  .enl-halo,
+  .enlighten .hero-in > * {
+    animation: none;
+  }
+  .enl-halo {
+    opacity: 0.6;
+  }
+}
