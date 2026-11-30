@@ -221,7 +221,7 @@ export function JapaPlayer() {
             className="flex min-h-11 items-center gap-2.5 rounded-full py-1 pr-4 pl-1.5 text-left"
             aria-label={`Open japa mala. ${mantra.roman}, ${t.count} of ${BEADS}`}
           >
-            <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[#2a0f0a] text-gold-soft">
+            <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[#051d14] text-gold-soft">
               <span className={`absolute inset-0 rounded-full border-2 border-gold-soft/70 ${active ? "animate-ping opacity-40" : "opacity-0"}`} />
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
                 {Array.from({ length: 12 }, (_, i) => {

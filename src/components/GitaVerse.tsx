@@ -201,7 +201,7 @@ export function GitaVerse() {
 
   const wordClass = (i: number) =>
     `rounded px-1 transition-colors duration-300 ${
-      i === step ? "bg-[#fbf6ea] text-[#7a2a12]" : i < step || done ? "text-[#fbf6ea]" : "text-[#fbf6ea]/55"
+      i === step ? "bg-[#fbf6ea] text-[#0b2c21]" : i < step || done ? "text-[#fbf6ea]" : "text-[#fbf6ea]/55"
     }`;
 
   return (
@@ -224,7 +224,7 @@ export function GitaVerse() {
               lang={l.code}
               onClick={() => setCode(l.code)}
               className={`min-h-10 rounded-full border px-4 py-1.5 text-base transition-colors ${
-                l.code === code ? "border-[#fbf6ea] bg-[#fbf6ea] text-[#7a2a12]" : "border-[#fbf6ea]/50 text-[#fbf6ea] hover:bg-white/10"
+                l.code === code ? "border-[#fbf6ea] bg-[#fbf6ea] text-[#0b2c21]" : "border-[#fbf6ea]/50 text-[#fbf6ea] hover:bg-white/10"
               }`}
             >
               {l.label}
@@ -281,7 +281,7 @@ export function GitaVerse() {
                 setSound(true);
                 play();
               }}
-              className="btn bg-[#fbf6ea] text-[#7a2a12] hover:bg-white"
+              className="btn bg-[#fbf6ea] text-[#0b2c21] hover:bg-white"
             >
               {done ? <RotateCcw className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
               {done ? "Listen again" : sound && step > 0 ? "Resume" : "Listen to the verse"}

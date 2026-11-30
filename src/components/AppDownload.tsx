@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/seo";
 export async function AppDownload({ compact = false }: { compact?: boolean }) {
   const playUrl = site.apps.devotee;
   const qrTarget = playUrl || absoluteUrl("/apps/devotee");
-  const qr = await QRCode.toString(qrTarget, { type: "svg", margin: 1, color: { dark: "#4e1212", light: "#ffffff" } });
+  const qr = await QRCode.toString(qrTarget, { type: "svg", margin: 1, color: { dark: "#051d14", light: "#ffffff" } });
 
   return (
     <div className={`flex flex-col gap-6 ${compact ? "" : "sm:flex-row sm:items-center"}`}>

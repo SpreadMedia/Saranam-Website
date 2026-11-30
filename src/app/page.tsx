@@ -84,7 +84,7 @@ export default async function HomePage() {
             <span aria-hidden className="sun-rays pointer-events-none absolute top-[38%] left-1/2 -z-0 h-[150%] w-[150%] -translate-x-1/2 -translate-y-1/2" />
             <span aria-hidden className="halo-ring pointer-events-none absolute -inset-5 rounded-t-full" />
             {/* Temple-arch frame with a gilt double border; the photo fades into the hero at the bottom */}
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full border border-gold-soft/60 shadow-[0_0_0_6px_rgba(42,17,13,0.6),0_0_0_7px_rgba(236,216,171,0.35),0_30px_80px_-20px_rgba(255,170,80,0.45)] [mask-image:linear-gradient(to_bottom,black_80%,transparent)]">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full border border-gold-soft/60 shadow-[0_0_0_6px_rgba(5,29,20,0.6),0_0_0_7px_rgba(236,216,171,0.35),0_30px_80px_-20px_rgba(241,210,127,0.45)] [mask-image:linear-gradient(to_bottom,black_80%,transparent)]">
               <Image
                 src="/images/hero-meditation.jpg"
                 alt="A devotee meditating on a stone in still water before the rising sun"
