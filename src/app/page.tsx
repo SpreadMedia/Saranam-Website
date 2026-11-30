@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Building2, Flame, HandHeart, UsersRound } from "lucide-react";
 import { AppDownload } from "@/components/AppDownload";
-import { DevotionalMusic } from "@/components/DevotionalMusic";
 import { DiyaOffering } from "@/components/DiyaOffering";
 import { OpenJapaButton } from "@/components/JapaPlayer";
 import { TodayPanchang } from "@/components/Panchang";
@@ -63,7 +62,6 @@ export default async function HomePage() {
               <Link href="/apps" className="btn-ghost-light">
                 Download the App
               </Link>
-              <DevotionalMusic />
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-ivory/15 pt-6">
               {[
