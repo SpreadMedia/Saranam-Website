@@ -3,8 +3,8 @@
 /* SARANAM design tokens. The final palette and typography come from the brand
    guideline (spec §9.2); change them here and the whole site follows. */
 :root {
-  --ivory: #fbf7ef;
-  --sand: #f3ead8;
+  --ivory: #f2f8f1;
+  --sand: #e3efe1;
   --ink: #13261e;
   --ink-soft: #4a5c53;
   --maroon: #0b2c21;
@@ -12,7 +12,7 @@
   --saffron: #8f6a1d;
   --gold: #b8862b;
   --gold-soft: #ecd8ab;
-  --line: #e4d6bd;
+  --line: #cde0ca;
   --leaf: #2f6b3a;
   --night: #03140e;
   --reading-scale: 1;
@@ -484,8 +484,8 @@ body {
    ========================================================================== */
 
 [data-theme="modern"] {
-  --ivory: #fffaf2;
-  --sand: #fcefdb;
+  --ivory: #f2f8f1;
+  --sand: #e3efe1;
   --ink: #10231b;
   --ink-soft: #4c5f55;
   --maroon: #0b2c21;
@@ -493,7 +493,7 @@ body {
   --saffron: #8f6a1d;
   --gold: #c58d27;
   --gold-soft: #f7dfa3;
-  --line: #f0dcbc;
+  --line: #cde0ca;
   --night: #03140e;
 }
 
@@ -507,7 +507,7 @@ body {
 
 /* Glass header with a gilt hairline */
 :is([data-theme="modern"], [data-theme="aarti"]) header.sticky {
-  background-color: rgba(255, 250, 242, 0.72);
+  background-color: rgba(242, 248, 241, 0.72);
   backdrop-filter: blur(18px) saturate(1.6);
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
   border-bottom: 1px solid transparent;
@@ -519,8 +519,8 @@ body {
   border-radius: 1.5rem;
   border: 1px solid transparent;
   background:
-    linear-gradient(rgba(255, 253, 248, 0.9), rgba(255, 253, 248, 0.9)) padding-box,
-    linear-gradient(140deg, rgba(217,181,92, 0.6), rgba(240, 220, 188, 0.7) 35%, rgba(240, 220, 188, 0.7) 65%, rgba(184,137,42, 0.45)) border-box;
+    linear-gradient(rgba(248, 252, 247, 0.9), rgba(248, 252, 247, 0.9)) padding-box,
+    linear-gradient(140deg, rgba(217,181,92, 0.6), rgba(205, 224, 202, 0.7) 35%, rgba(205, 224, 202, 0.7) 65%, rgba(184,137,42, 0.45)) border-box;
   box-shadow:
     0 1px 2px rgba(5,29,20, 0.05),
     0 10px 28px -18px rgba(5,29,20, 0.35);
@@ -604,13 +604,13 @@ body {
 }
 
 :is([data-theme="modern"], [data-theme="aarti"]) .chip {
-  background: linear-gradient(180deg, #fffdf8, #fdf3e2);
+  background: linear-gradient(180deg, #f8fcf7, #e9f3e7);
 }
 
 :is([data-theme="modern"], [data-theme="aarti"]) .bg-sand\/70 {
   background:
     radial-gradient(60rem 18rem at 50% 0%, rgba(247, 223, 163, 0.4), transparent 70%),
-    rgba(252, 239, 219, 0.7);
+    rgba(227, 239, 225, 0.7);
 }
 
 :is([data-theme="modern"], [data-theme="aarti"]) footer {
@@ -764,7 +764,7 @@ body {
   border-block: 1px solid var(--line);
 }
 .panchang-card {
-  background: rgba(255, 253, 248, 0.85);
+  background: rgba(248, 252, 247, 0.85);
   border: 1px solid var(--line);
   box-shadow: 0 14px 36px -24px rgba(5,29,20, 0.35);
   backdrop-filter: blur(6px);
@@ -863,7 +863,7 @@ body {
   }
 }
 .tab-bar {
-  background: rgba(255, 250, 242, 0.95);
+  background: rgba(242, 248, 241, 0.95);
   backdrop-filter: blur(16px) saturate(1.5);
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
   border-top: 1px solid var(--line);
@@ -1139,7 +1139,7 @@ html.theme-switching::view-transition-new(root) {
   transform-origin: top right;
 }
 .swatch-auto {
-  background: linear-gradient(135deg, #fff3dc 50%, #062118 50%);
+  background: linear-gradient(135deg, #e3efe1 50%, #062118 50%);
   color: #a87a1e;
 }
 .swatch-modern {
