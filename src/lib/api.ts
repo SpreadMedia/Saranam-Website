@@ -5,6 +5,7 @@ import type {
   ContentItem,
   DeekshaPage,
   DevotionalEvent,
+  JapaMantra,
   Faq,
   Guru,
   SearchResult,
@@ -16,6 +17,7 @@ import type {
 import { contentItems } from "./mock/content";
 import { deekshaPages, traditions } from "./mock/deeksha";
 import { events, gurus, temples } from "./mock/directory";
+import { japaMantras } from "./mock/japa";
 import { announcements, faqCategories, faqs, services, staticPages } from "./mock/general";
 
 // Data access for the public website.
@@ -94,6 +96,9 @@ export async function getContent(filters: ContentFilters = {}) {
 }
 export const getContentItem = (slug: string) =>
   get<ContentItem | null>(`/content/${slug}`, ["content"], () => contentItems.find((c) => c.slug === slug) ?? null);
+
+// Japa mala mantras, in the order the CMS lists them.
+export const getJapaMantras = () => get<JapaMantra[]>("/japa", ["japa"], () => japaMantras);
 
 // Gurus
 export type DirectoryFilters = { q?: string; city?: string; tradition?: string };

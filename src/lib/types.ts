@@ -164,6 +164,18 @@ export type StaticPage = {
   sections: { heading: string; body: string[]; list?: string[] }[];
 };
 
+// A mantra offered in the japa mala. `audio` is a recording of it chanted;
+// without one the site plays /audio/japa/<id>.mp3.
+export type JapaMantra = {
+  id: string;
+  deity: string;
+  text: string; // Devanagari
+  te: string; // Telugu script
+  roman: string;
+  say: string; // spelling for the device voice fallback
+  audio?: string;
+};
+
 export type SearchResult = {
   type: "content" | "deeksha" | "faq" | "guru" | "temple" | "event" | "service";
   title: string;

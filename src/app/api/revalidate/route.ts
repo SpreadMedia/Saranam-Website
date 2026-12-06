@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 // unpublished, so cached pages stop showing it immediately (spec §6.6).
 //   POST /api/revalidate  Authorization: Bearer <REVALIDATE_SECRET>
 //   { "tags": ["content", "events"] }
-const ALLOWED = new Set(["public", "traditions", "deeksha", "content", "gurus", "temples", "events", "services", "faqs", "announcements", "pages", "search"]);
+const ALLOWED = new Set(["public", "traditions", "deeksha", "content", "japa", "gurus", "temples", "events", "services", "faqs", "announcements", "pages", "search"]);
 
 function authorised(header: string | null) {
   const secret = process.env.REVALIDATE_SECRET;

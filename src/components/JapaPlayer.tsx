@@ -3,24 +3,13 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Music2, Pause, Play, RotateCcw, X } from "lucide-react";
 import { preloadBell, ringBell, startDrone, stopDrone, vibrate } from "@/lib/sound";
+import type { JapaMantra as Mantra } from "@/lib/types";
 
 // A floating japa companion that stays with the visitor across pages: pick a
 // mantra, count on a 108-bead mala by tapping, or let it chant the mantra
 // aloud in recorded Sanskrit and count each repetition, with an optional
 // tanpura drone.
 // Counts stay in this browser only.
-
-type Mantra = { id: string; deity: string; text: string; te: string; roman: string; say: string };
-
-const MANTRAS: Mantra[] = [
-  { id: "ayyappa", deity: "Ayyappa", text: "स्वामिये शरणम् अय्यप्पा", te: "స్వామియే శరణం అయ్యప్ప", roman: "Swamiye Saranam Ayyappa", say: "Swaamiye Sharanam Ayyappa" },
-  { id: "shiva", deity: "Shiva", text: "ॐ नमः शिवाय", te: "ఓం నమః శివాయ", roman: "Om Namah Shivaya", say: "Om Namah Shivaaya" },
-  { id: "venkateswara", deity: "Venkateswara", text: "ॐ नमो वेङ्कटेशाय", te: "ఓం నమో వేంకటేశాయ", roman: "Om Namo Venkatesaya", say: "Om Namo Venkataeshaaya" },
-  { id: "hanuman", deity: "Hanuman", text: "ॐ श्री हनुमते नमः", te: "ఓం శ్రీ హనుమతే నమః", roman: "Om Sri Hanumate Namah", say: "Om Shree Hanumate Namaha" },
-  { id: "bhavani", deity: "Bhavani", text: "ॐ श्री भवान्यै नमः", te: "ఓం శ్రీ భవాన్యై నమః", roman: "Om Sri Bhavanyai Namah", say: "Om Shree Bhavaanyai Namaha" },
-  { id: "sai-baba", deity: "Sai Baba", text: "ॐ साई राम", te: "ఓం సాయి రామ్", roman: "Om Sai Ram", say: "Om Saai Raam" },
-  { id: "kanaka-maha-lakshmi", deity: "Maha Lakshmi", text: "ॐ श्री महालक्ष्म्यै नमः", te: "ఓం శ్రీ మహాలక్ష్మ్యై నమః", roman: "Om Sri Mahalakshmyai Namah", say: "Om Shree Mahaalakshmyai Namaha" },
-];
 
 const BEADS = 108;
 const KEY = "saranam-japa";
@@ -29,13 +18,13 @@ export const OPEN_JAPA_EVENT = "saranam-open-japa";
 type Tally = Record<string, { count: number; malas: number }>;
 type Saved = { mantra: string; tally: Tally };
 
-const DEFAULT: Saved = { mantra: MANTRAS[0].id, tally: {} };
+const DEFAULT: Saved = { mantra: "", tally: {} };
 const noop = () => () => {};
 
 function load(): Saved {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? "") as Saved;
-    if (MANTRAS.some((m) => m.id === s.mantra) && s.tally) return s;
+    if (typeof s.mantra === "string" && s.tally) return s;
   } catch {
     // nothing saved yet
   }
@@ -50,7 +39,8 @@ function save(s: Saved) {
 }
 
 // --- Chanting -----------------------------------------------------------------
-// Each mantra has a recording in /audio/japa/<id>.mp3 pronounced in Sanskrit.
+// Each mantra has a recording (from the CMS, or /audio/japa/<id>.mp3)
+// pronounced in Sanskrit.
 // If a recording cannot play, the device's own voice chants it instead.
 let player: HTMLAudioElement | undefined;
 
@@ -76,7 +66,7 @@ function chant(m: Mantra, onDone: () => void, onFail: () => void) {
   const a = player;
   a.onended = onDone;
   a.onerror = () => speak(m, onDone, onFail);
-  const src = `/audio/japa/${m.id}.mp3`;
+  const src = m.audio ?? `/audio/japa/${m.id}.mp3`;
   if (!a.src.endsWith(src)) a.src = src;
   a.currentTime = 0;
   a.play().catch(() => speak(m, onDone, onFail));
@@ -116,7 +106,7 @@ function Mala({ count }: { count: number }) {
   );
 }
 
-export function JapaPlayer() {
+export function JapaPlayer({ mantras }: { mantras: Mantra[] }) {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState<Saved>(() => (typeof window === "undefined" ? DEFAULT : load()));
   // The server cannot see saved counts, so render the defaults until hydrated.
@@ -131,7 +121,9 @@ export function JapaPlayer() {
   const timer = useRef<number | undefined>(undefined);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const mantra = MANTRAS.find((m) => m.id === shown.mantra) ?? MANTRAS[0];
+  // A saved mantra the CMS has since removed falls back to the first one.
+  const pick = useCallback((id: string) => mantras.find((m) => m.id === id) ?? mantras[0], [mantras]);
+  const mantra = pick(shown.mantra);
   const t = shown.tally[mantra.id] ?? { count: 0, malas: 0 };
 
   const update = useCallback((next: Saved) => {
@@ -142,13 +134,14 @@ export function JapaPlayer() {
 
   const bump = useCallback(() => {
     const s = savedRef.current;
-    const cur = s.tally[s.mantra] ?? { count: 0, malas: 0 };
+    const id = pick(s.mantra).id;
+    const cur = s.tally[id] ?? { count: 0, malas: 0 };
     const full = cur.count + 1 >= BEADS;
-    update({ ...s, tally: { ...s.tally, [s.mantra]: full ? { count: 0, malas: cur.malas + 1 } : { count: cur.count + 1, malas: cur.malas } } });
+    update({ ...s, mantra: id, tally: { ...s.tally, [id]: full ? { count: 0, malas: cur.malas + 1 } : { count: cur.count + 1, malas: cur.malas } } });
     setPulse((n) => n + 1);
     if (full) ringBell(0.5, "one");
     vibrate(full ? 60 : 10);
-  }, [update]);
+  }, [update, pick]);
 
   const stopAuto = useCallback(() => {
     autoRef.current = false;
@@ -165,7 +158,7 @@ export function JapaPlayer() {
     // Chant, count on completion, pause briefly, repeat.
     const step = () => {
       if (!autoRef.current) return;
-      const m = MANTRAS.find((x) => x.id === savedRef.current.mantra) ?? MANTRAS[0];
+      const m = pick(savedRef.current.mantra);
       chant(
         m,
         () => {
@@ -289,7 +282,7 @@ export function JapaPlayer() {
             }}
             className="mt-1 min-h-11 w-full rounded-xl border border-gold-soft/30 bg-black/25 px-3 text-ivory focus:border-gold-soft focus:outline-none"
           >
-            {MANTRAS.map((m) => (
+            {mantras.map((m) => (
               <option key={m.id} value={m.id} className="text-ink">
                 {m.deity} · {m.roman}
               </option>

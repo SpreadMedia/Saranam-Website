@@ -20,6 +20,7 @@ Needs Node 20.9 or later. Built on Next.js 16 (App Router), React 19, Tailwind C
 
 - **`SARANAM_API_URL` set:** each call fetches from the backend with a 5-minute cache tagged by content type.
 - **`SARANAM_API_URL` empty:** pages render the sample data in `src/lib/mock/`, and a "Preview" banner appears on every page. **Sample Guru, temple and event records are illustrative and must not go live.**
+- **The CMS:** the SARANAM CMS (`../cms`) serves this API. Images and recordings uploaded there load from `CMS_MEDIA_URL`, which the security headers allow. The japa mala's mantras come from it too (`/japa`).
 - **Unpublish takes effect at once (spec §6.6):** the CMS calls `POST /api/revalidate` with `Authorization: Bearer $REVALIDATE_SECRET` and `{"tags":["content"]}`. The cache entries for those tags expire immediately.
 - **The website re-checks what it shows:** cancelled events, events that have ended, unverified Gurus and planned traditions are never shown, even if the API returns them.
 

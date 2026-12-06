@@ -6,7 +6,7 @@ import { JapaPlayer } from "@/components/JapaPlayer";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { JsonLd } from "@/components/ui";
 import { site } from "@/config/site";
-import { usingSampleData } from "@/lib/api";
+import { getJapaMantras, usingSampleData } from "@/lib/api";
 import "./globals.css";
 
 // Modern view fonts (the default view).
@@ -68,7 +68,10 @@ const organizationLd = {
   ],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // The japa mala is a companion, not page content: if the CMS cannot be
+  // reached, leave it out rather than failing every page.
+  const mantras = await getJapaMantras().catch(() => []);
   return (
     <html
       lang="en"
@@ -103,7 +106,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
-        <JapaPlayer />
+        {mantras.length > 0 && <JapaPlayer mantras={mantras} />}
         <MobileTabBar />
       </body>
     </html>

@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+// Images and recordings uploaded in the SARANAM CMS are served from its own
+// address (CMS_MEDIA_URL, e.g. https://cms.saranam.app/media).
+const cmsMedia = process.env.CMS_MEDIA_URL ? new URL(process.env.CMS_MEDIA_URL) : null;
+
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -14,6 +18,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
+      "media-src 'self'" + (cmsMedia ? ` ${cmsMedia.origin}` : ""),
       "connect-src 'self'",
       "frame-src https://maps.google.com https://www.google.com",
       "frame-ancestors 'none'",
@@ -27,7 +32,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: cmsMedia
+      ? [{ protocol: cmsMedia.protocol.replace(":", "") as "http" | "https", hostname: cmsMedia.hostname, port: cmsMedia.port, pathname: `${cmsMedia.pathname.replace(/\/$/, "")}/**` }]
+      : [],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
